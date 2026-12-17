@@ -1,40 +1,50 @@
 %============================================================
 % LEMBAR PENGESAHAN INSTANSI/PERUSAHAAN
-% Ditandatangani: Pembimbing Lapangan dari perusahaan
+% Disamakan dengan PDF referensi: watermark pola logo PENS,
+% judul 12pt bold, dan tanda tangan Pembimbing Kerja Praktik.
 %============================================================
 \newpage
+\WatermarkPengesahan
+\thispagestyle{empty}
 
 \begin{center}
   {\FontPengesahanJudul\bfseries LEMBAR PENGESAHAN\par}
-  \vspace{0.3cm}
-  {\FontPengesahanJudul\bfseries LAPORAN KERJA PRAKTIK\par}
-  {\FontPengesahanJudul\bfseries \MakeUppercase{\NamaPerusahaan}\par}
-  {\FontPengesahanJudul Periode \PeriodeKP\par}
-  \vspace{1cm}
+  \vspace{0.25cm}
+  \begin{minipage}{0.95\textwidth}
+    \centering
+    \hyphenpenalty=10000
+    \exhyphenpenalty=10000
+    {\FontPengesahanJudul\bfseries \MakeUppercase{\JudulKP}\par}
+  \end{minipage}\par
+  \vspace{0.6cm}
 
-  {\FontPengesahanIsi Disusun oleh:\par}
-  \vspace{0.1cm}
+  {\FontPengesahanIsi 9 Lives Studio, Tangerang, Banten\par}
+  {\FontPengesahanIsi Tanggal \PeriodeKP\par}
+  \vspace{0.6cm}
 
-  \begin{tabular}{@{}p{5.5cm}l@{}}
-    \bfseries\FontPengesahanIsi \NamaMahasiswaSatu & \bfseries\FontPengesahanIsi \NRPSatu \\
-    \ifcsvoid{NamaMahasiswaDua}{}{%
-      \bfseries\FontPengesahanIsi \NamaMahasiswaDua & \bfseries\FontPengesahanIsi \NRPDua \\
-    }
-    \ifcsvoid{NamaMahasiswaTiga}{}{%
-      \bfseries\FontPengesahanIsi \NamaMahasiswaTiga & \bfseries\FontPengesahanIsi \NRPTiga \\
-    }
-  \end{tabular}
-\end{center}
+  {\FontPengesahanIsi\bfseries Oleh:\par}
+  \vspace{0.5cm}
 
-\vspace{2.5cm}
+  {\FontPengesahanIsi \underline{\NamaMahasiswaSatu}\par}
+  {\FontPengesahanIsi NRP. \NRPSatu\par}
+  \ifcsvoid{NamaMahasiswaDua}{}{%
+    \vspace{0.15cm}
+    {\FontPengesahanIsi \underline{\NamaMahasiswaDua}\par}
+    {\FontPengesahanIsi NRP. \NRPDua\par}
+  }
+  \ifcsvoid{NamaMahasiswaTiga}{}{%
+    \vspace{0.15cm}
+    {\FontPengesahanIsi \underline{\NamaMahasiswaTiga}\par}
+    {\FontPengesahanIsi NRP. \NRPTiga\par}
+  }
 
-\begin{center}
-  {\FontPengesahanIsi\bfseries Menyetujui,\par}
-  \vspace{0.3cm}
+  \vfill
 
-  {\FontPengesahanIsi PEMBIMBING KERJA PRAKTIK\par}
-  {\FontPengesahanIsi \MakeUppercase{\JabatanPembimbingLapangan}\par}
-  \vspace{2.2cm}
+  {\FontPengesahanIsi \TanggalPengesahan\par}
+  {\FontPengesahanIsi Menyetujui:\par}
+  {\FontPengesahanIsi Pembimbing Kerja Praktik\par}
+  \vspace{2.0cm}
   {\FontPengesahanIsi\bfseries \underline{\NamaPembimbingLapangan}\par}
+  \vspace{0.8cm}
 \end{center}
-\thispagestyle{empty} % tanpa nomor halaman (Pasal 4.2.2 no. 4b)
+\thispagestyle{empty}

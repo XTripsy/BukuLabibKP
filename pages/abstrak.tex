@@ -1,9 +1,7 @@
 %============================================================
-% HALAMAN ABSTRAK  (ringkasan dalam Bahasa Indonesia)
-% Pedoman KP Pasal 4.2.1 (iv): 150-200 kata, maksimal satu
-% halaman, 1,5 spasi. Isi: apa yang dikerjakan, metodologi,
-% hasil yang dicapai; jika menyangkut program, sebutkan
-% platform dan development tool yang dipakai.
+% HALAMAN ABSTRAK
+% Disamakan dengan format PDF referensi: judul 10pt bold,
+% paragraf menjorok, spasi 1.15, Kata Kunci bold inline.
 %============================================================
 \cleardoublepage
 \phantomsection
@@ -11,32 +9,53 @@
 \begin{center}
   {\FontJudulHalaman\bfseries ABSTRAK\par}
 \end{center}
-\vspace{12pt}
-% Spasi 1,5 memakai \setstretch{1.5} (lewat lingkungan spacing),
-% sama seperti Buku PA. \onehalfspacing / onehalfspace jauh lebih
-% rapat dari spasi 1,5 MS Word, jadi tidak dipakai.
-\begin{spacing}{1.5}
+\vspace{4pt}
 
-Laporan ini membahas pelaksanaan Kerja Praktik di PT. Sinergi Dimensi Informatika
-(SINDIKA) yang berfokus pada pengembangan sistem monitoring infrastruktur kelistrikan
-`Voltra' dan library backend Nedo.AspNet.Request.Validation. Pada sistem Voltra, penulis
-mengimplementasikan kalkulasi Health Index, Critical Index, dan Risk Index untuk
-klasifikasi status aset, manajemen tiket insiden dengan auto-close berbasis event, analitik
-finansial (cost avoidance dan risk cost projection), evaluasi keusangan aset beserta
-prediksi Remaining Useful Life (RUL), serta pelaporan otomatis berbasis PDF. Sistem
-dibangun dengan arsitektur microservices menggunakan RabbitMQ sebagai message broker, MQTT
-untuk ingesti data sensor, Redis sebagai cache dan pub/sub, serta InfluxDB dan PostgreSQL
-untuk data time-series dan relasional. Penulis juga mengembangkan
-Nedo.AspNet.Request.Validation, library validasi input berbasis attribute untuk ASP.NET
-Core yang menyediakan validasi terpusat dan konsisten, standarisasi kode error, serta
-dukungan multi-bahasa pada respons API. Pengembangan dilakukan secara iteratif bersama tim
-melalui alur kerja Git, code review, dan pengujian fungsional. Kegiatan ini memberikan pemahaman mendalam mengenai
-penerapan arsitektur microservices, komunikasi asinkron, dan pengembangan library internal
-dalam skenario industri nyata.
+\begin{spacing}{0.95}
+\fontsize{9.5}{11.2}\selectfont
+
+Pengembangan aset visual pada permainan video bergenre
+\textit{first-person shooter} (FPS) dengan pendekatan visual 2.5D dan gaya
+\textit{pixel art} membutuhkan alur produksi aset tiga dimensi yang mampu
+menyeimbangkan kualitas visual, efisiensi geometri, serta kesesuaian terhadap
+kebutuhan desain permainan. Salah satu aspek penting dalam proses pengembangan
+tersebut adalah pembuatan aset senjata dan lingkungan tiga dimensi yang
+nantinya akan diolah menjadi representasi visual dua dimensi. Kerja Praktik ini
+dilaksanakan di \NamaPerusahaan\ dengan keterlibatan langsung dalam
+pengembangan proyek gim \textit{Noestic Project} sebagai \textit{3D Artist}.
+Tanggung jawab yang diberikan mencakup pemodelan aset senjata dan lingkungan,
+pengaturan material, serta proses \textit{texture baking}. Permasalahan yang
+menjadi fokus dalam kegiatan ini meliputi penerjemahan kebutuhan desain
+menjadi aset tiga dimensi, optimalisasi kompleksitas geometri, pengelolaan
+material dan tekstur, serta penyesuaian hasil akhir terhadap gaya visual
+\textit{pixel art} yang diterapkan dalam permainan.
+
+Metode pengembangan yang diterapkan menggunakan perangkat lunak Blender dan
+Aseprite dengan pendekatan \textit{low-poly modeling} dan
+\textit{texture baking}. Pada pengembangan aset senjata, proses produksi
+mencakup pemodelan geometri \textit{low-poly}, penerapan tekstur dasar,
+pembuatan animasi, serta proses \textit{rendering} untuk menghasilkan
+\textit{sprite sheet} yang kemudian diolah menjadi aset \textit{pixel art}
+menggunakan Aseprite. Sementara itu, pengembangan aset lingkungan dilakukan
+berdasarkan rancangan level dari \textit{Game Designer} dan referensi tekstur
+yang disediakan oleh \textit{2D Artist}. Prosesnya mencakup pemodelan dengan
+tingkat subdivisi rendah untuk menjaga kompleksitas geometri dan fleksibilitas
+pengeditan, pengaturan material menggunakan \textit{Shader Nodes} Blender,
+pengelompokan permukaan berdasarkan karakteristik lingkungan seperti area
+tinggi, rendah, dinding, dan lantai, serta penerapan tekstur sesuai kebutuhan
+desain. Tahapan tersebut diakhiri dengan proses \textit{texture baking} untuk
+menghasilkan tekstur lingkungan yang siap digunakan dalam pengembangan gim.
+
+Hasil dari kegiatan Kerja Praktik ini berupa aset senjata dan lingkungan tiga
+dimensi untuk \textit{Noestic Project} yang dikembangkan dengan memperhatikan
+kebutuhan desain level, efisiensi geometri, serta konsistensi gaya visual
+permainan. Proses produksi tersebut juga menghasilkan penerapan alur kerja
+(\textit{workflow}) pengembangan aset 3D yang mengintegrasikan pemodelan
+\textit{low-poly}, pengaturan material, animasi, \textit{rendering}, dan
+\textit{texture baking} sebagai bagian dari \textit{pipeline} produksi gim
+dengan pendekatan visual 2.5D \textit{pixel art}.
 
 \end{spacing}
 
-\vspace{0.5cm}
-\noindent\textbf{Kata Kunci}
-
-\noindent Voltra, Microservices, RabbitMQ, MQTT, Health Index, Risk Index, Library Validation, ASP.NET Core, Predictive Maintenance
+\vspace{4pt}
+{\fontsize{9.5}{11.2}\selectfont\noindent\textbf{Kata Kunci:} \textit{3D Asset Development, Low-Poly Modeling, Pixel Art, Texture Baking, 2.5D FPS.}\par}

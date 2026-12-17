@@ -1,49 +1,146 @@
 %============================================================
-% LAMPIRAN
-% Lampiran berisi dokumen pendukung seperti surat keterangan
-% KP, logbook kegiatan, dokumentasi proyek, dan lain-lain.
+% LAMPIRAN (disamakan dengan struktur PDF referensi)
+%   - Biodata Penulis (foto + Identity.md + riwayat pendidikan)
+%   - Logbook Kerja Praktik (11 minggu dari Docs/logbook)
+%   - Foto Kegiatan Kerja Praktik
 %============================================================
 \cleardoublepage
-\appendix
 \phantomsection
 \addcontentsline{toc}{chapter}{LAMPIRAN}
 \begin{center}
   {\FontJudulHalaman\bfseries LAMPIRAN\par}
 \end{center}
-\vspace{12pt}
-\renewcommand{\thesection}{\Alph{section}}
+\vspace{8pt}
 
-Lampiran berisi dokumen-dokumen pendukung laporan kerja praktik, seperti surat
-keterangan telah melaksanakan kerja praktik, logbook kegiatan harian, dokumentasi
-foto atau tangkapan layar proyek, dan dokumen teknis lainnya.
+\noindent\textbf{Biodata Penulis}
 
-% -- Lampiran Wajib (Pasal 4.2.1 ix) --------------------------
-% Urutan A-F harus sama dengan pages/daftar_lampiran.tex.
-\section{Rekap Monitoring Kegiatan KP yang Telah Diverifikasi}
-Sisipkan rekap monitoring kegiatan KP di sini.
+\vspace{6pt}
+\begin{center}
+  \includegraphics[width=3.2cm]{assets/gambar/foto_penulis.jpg}
+\end{center}
 
-\section{Nilai Pembimbing Perusahaan}
-Sisipkan lembar nilai dari pembimbing perusahaan di sini.
+\vspace{6pt}
+\noindent
+\begin{tabular}{@{}p{3.6cm}l@{}}
+  Nama                 & : \NamaMahasiswaSatu \\
+  Tempat/Tanggal Lahir & : Semarang / 16 Mei 2004 \\
+  E-mail               & : labibbayuaji@gt.student.pens.ac.id \\
+  No. Telepon          & : 085729975703 \\
+\end{tabular}
 
-\section{Nilai Dosen Pembimbing KP}
-Sisipkan lembar nilai dari dosen pembimbing KP di sini.
+\vspace{8pt}
 
-\section{Nilai Dosen Penguji KP}
-Sisipkan lembar nilai dari dosen penguji KP di sini.
+\noindent
+\begin{tblr}{
+  colspec = {X[0.9,l] X[1.8,l] X[1.0,l]},
+}
+  Tingkat & Nama Sekolah & Tahun \\
+  SD & SD Semesta Banyumanik & 2010 -- 2016 \\
+  SMP & Xinyi Junior High School (kelas 7) \newline PKBM Generasi Juara (kelas 7--9) & 2016 -- 2020 \\
+  SMA/Sederajat & Al-Azhar 14 Semarang & 2020 -- 2023 \\
+  D4/Sederajat & POLITEKNIK ELEKTRONIKA NEGERI SURABAYA & 2023 -- Sekarang \\
+\end{tblr}
 
-\section{Foto Mahasiswa KP di Lokasi KP}
-Sisipkan foto mahasiswa di lokasi KP di sini.
+% -- Macro Form Logbook FM.BIMA.KP-03.Rev.02 --------------------
+% Args: #1=newpage (true/false), #2=Minggu, #3=Bulan/Tahun, #4=Tanggal, #5=7 baris tabel
+\newcommand{\LogbookPage}[5]{%
+  \ifstrequal{#1}{true}{\newpage}{}%
+  \ifstrequal{#1}{false}{%
+    \noindent\textbf{Logbook Kerja Praktik}\par\vspace{6pt}%
+  }{}%
+  \begingroup
+  \fontsize{6.6}{8.0}\selectfont
+  \setlength{\tabcolsep}{3pt}%
+  \renewcommand{\arraystretch}{1.15}%
+  \setlength{\parskip}{0pt}%
+  \setlength{\fboxsep}{0pt}%
+  \setlength{\fboxrule}{0.4pt}%
+  \noindent\fbox{%
+    \begin{minipage}{\dimexpr\textwidth-2\fboxrule\relax}
+      \setlength{\parskip}{0pt}%
+      \noindent
+      \begin{tabularx}{\linewidth}{@{}p{2.25cm}|>{\centering\arraybackslash}X|p{1.85cm}|p{1.75cm}@{}}
+        \multicolumn{1}{c|}{\raisebox{-0.52cm}[0pt][0pt]{\includegraphics[width=0.90cm]{assets/pens/logo_pens.png}}} & {\fontsize{7.2}{8.6}\selectfont FORM KERJA PRAKTEK} & No. Identifikasi & FM.BIMA.KP.06 \\
+        \cline{2-4}
+        \multicolumn{1}{c|}{} &
+        \textbf{Verifikasi Monitoring} & No. Revisi & 02 \\
+        \cline{3-4}
+        \multicolumn{1}{c|}{\fontsize{5.2}{6.4}\selectfont FM.BIMA.KP-03.Rev.02} &
+        \textbf{Kerja Praktek} & Tanggal Terbit & Januari 2018 \\
+        \cline{2-4}
+        \multicolumn{1}{c|}{} &
+        \multicolumn{3}{p{\dimexpr\linewidth-2.25cm-2\tabcolsep-0.4pt\relax}@{}}{%
+          \fontsize{6.0}{7.2}\selectfont
+          Form ini digunakan untuk memberifikasi kegiatan KP Mahasiswa oleh Dosen Pembimbing Perusahaan dan Dosen Pembimbing PENS Setiap Minggunya} \\
+      \end{tabularx}\par
+      \hrule height 0.4pt
+      \vspace{2pt}
+      \noindent\hspace*{4pt}\textbf{A.. Biodata Mahasiswa}\par
+      \vspace{2pt}
+      \hrule height 0.4pt
+      \vspace{2pt}
+      \noindent\hspace*{4pt}%
+      \begin{tabular}{@{}p{1.8cm}l@{}}
+        Nama       & : \NamaMahasiswaSatu \\
+        NRP        & : \NRPSatu \\
+        Pembimbing & : \NamaPembimbing \\
+        Tempat KP  & : 9 Lives Studio \\
+        Periode KP & : 5 Bulan \\
+      \end{tabular}\par
+      \vspace{2pt}
+      \hrule height 0.4pt
+      \vspace{2pt}
+      \noindent\hspace*{4pt}\textbf{B. Verifikasi Kegiatan}\par
+      \vspace{2pt}
+      \hrule height 0.4pt
+      \vspace{3pt}
+      {\centering
+        \textbf{Rekapitulasi Monitoring Kegiatan Kerja Praktek}\par
+        \textbf{Minggu : #2}\par
+        \textbf{Bulan/Tahun: #3}\par
+      }%
+      \vspace{3pt}
+      \noindent\hspace*{4pt}%
+      \begin{tabularx}{\dimexpr\linewidth-8pt\relax}{|c|c|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.65cm}|>{\centering\arraybackslash}p{1.15cm}|}
+        \hline
+        No & Hari/Tanggal & \centering Kegiatan/Materi & Kesesuaian dengan Materi & Progres Laporan \\
+        \hline
+        #5 \\
+        \hline
+      \end{tabularx}\par
+      \vspace{4pt}
+      \noindent\hspace*{4pt}%
+      \begin{minipage}{\dimexpr\linewidth-8pt\relax}
+        \setlength{\parskip}{0pt}%
+        $\bigcirc$ \textbf{Dengan ini saya menyatakan telah memferifikasi Kegiatan/Materi Mahasiswa KP yang bersangkutan}\par
+        \vspace{3pt}
+        \textbf{Catatan/Saran :}\par
+        \vspace{2pt}
+        \noindent\fbox{\rule{0pt}{0.65cm}\hspace{\dimexpr\linewidth-2\fboxrule\relax}}\par
+      \end{minipage}\par
+      \vspace{4pt}
+      \hrule height 0.4pt
+      \vspace{4pt}
+      {\centering
+        #4\par
+        \vspace{0.9cm}
+        Dosen Pembimbing\par
+        NIP:\par
+      }%
+      \vspace{3pt}
+    \end{minipage}%
+  }%
+  \endgroup
+}
 
-\section{Biodata Penulis}
-Nama, tempat dan tanggal lahir, alamat, email, serta riwayat pendidikan penulis.
+\newpage
+\input{pages/logbook_data}
 
-% -- Lampiran Tambahan (opsional) -----------------------------
-% Data pendukung, kuesioner, listing program, desain mekanik, dll.
-% \section{Surat Keterangan Kerja Praktik}
-% \includepdf[pages=-]{assets/lampiran/surat_kp.pdf}
+\newpage
+\noindent\textbf{Foto Kegiatan Kerja Praktik}
 
-% \section{Logbook Kegiatan Harian}
-% Isi logbook di sini.
-
-% \section{Dokumentasi Proyek}
-% Isi dokumentasi di sini.
+\vspace{8pt}
+\begin{center}
+  \includegraphics[width=\textwidth]{assets/gambar/foto_kegiatan_1.jpg}\\[8pt]
+  \includegraphics[width=\textwidth]{assets/gambar/foto_kegiatan_2.png}
+\end{center}

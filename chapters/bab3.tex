@@ -1,44 +1,461 @@
 %============================================================
-% BAB 3: LANDASAN TEORI
-%   Flat list per teknologi/konsep, masing-masing jadi section.
-%   Sub-section untuk sub-topik teknologi jika diperlukan.
-%   Sesuaikan dengan teknologi yang digunakan pada proyek Anda.
+% BAB 3: HASIL KEGIATAN KERJA PRAKTIK
+%   3.1 Bidang Kegiatan dan Pendekatan Visual 2.5D Pixel Art
+%   3.2 Pengerjaan dan Alur Kerja Aset Senjata 3D
+%   3.3 Pengerjaan dan Alur Kerja Aset Lingkungan (Environment)
+%   3.4 Ringkasan Alur Kerja Senjata dan Environment
 %============================================================
-\chapter{LANDASAN TEORI}
+\chapter{HASIL KEGIATAN KERJA PRAKTIK}
 
-Bab ini memuat teori-teori dan teknologi yang menjadi landasan dalam pelaksanaan
-kerja praktik di \NamaPerusahaan. Teori yang dibahas meliputi konsep dasar,
-arsitektur, kelebihan, dan implementasi umum dari teknologi-teknologi yang
-digunakan dalam proyek selama kerja praktik berlangsung.
+\section{Bidang Kegiatan dan Pendekatan Visual 2.5D Pixel Art}
 
-% -- Sesuaikan section berikut dengan teknologi yang digunakan ----------------
+Selama menjalani Kerja Praktik di \NamaPerusahaan, penulis bekerja sebagai
+\textit{3D Artist} untuk proyek \textit{Noestic Project}, sebuah gim
+\textit{first-person shooter} (FPS) dengan tampilan 2.5D bergaya
+\textit{pixel art}. Tugas yang dikerjakan terbagi menjadi dua kategori utama,
+yakni pembuatan enam variasi aset senjata (\textit{Assault Rifle},
+\textit{Submachine Gun} (\textit{SMG}), \textit{Shotgun}, \textit{Handcannon},
+\textit{Grenade Launcher}, dan \textit{Saw Launcher}) serta pembangunan satu
+arena \textit{environment} lengkap beserta elemen pendukungnya. Seluruh aset
+dibangun di Blender dan Aseprite lewat pemodelan \textit{low-poly} serta
+\textit{texture baking}, sambil mengonfirmasi tiap tahapan bersama \textit{Game
+Designer} dan \textit{2D Artist}.
 
-\section{[Teknologi/Konsep Pertama]}
+Produksi aset untuk gim 2.5D \textit{pixel art} punya sejumlah penyesuaian
+khusus dibandingkan gim 3D FPS biasa. Selama bekerja di \NamaPerusahaan, ada
+lima aturan visual yang penulis terapkan:
 
-Jelaskan konsep dasar teknologi atau framework pertama yang digunakan.
-Sertakan definisi, tujuan penggunaan, dan bagaimana teknologi ini
-berkontribusi pada proyek selama kerja praktik.
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=0pt]
+  \item \textbf{Model 3D sebagai Alternatif \textit{2D Sprite} Manual:}
+        Aset senjata tidak dipasang langsung sebagai objek 3D di kamera
+        pemain. Sebagai gantinya, model 3D itu dirender menjadi \textit{2D
+        sprite} senjata \cite{fukaya2025}. Cara tersebut menggantikan gambar
+        manual \textit{frame-by-frame} dan sekaligus menjaga kesamaan proporsi,
+        sudut pandang, serta arah cahaya di tiap \textit{frame}
+        \cite{coutinho2022,hsieh2024}.
+  \item \textbf{Fokus pada Warna dan Resolusi \textit{Rendering}:} Pemilihan
+        palet warna, kontras cahaya, dan resolusi kamera saat \textit{render}
+        diatur agar keluaran 2D dari model 3D menyerupai \textit{pixel art}
+        klasik. Dengan begitu, sprite senjata tetap menyatu bersama aset 2D
+        lain di layar \cite{ribes2026,pambudi2026}.
+  \item \textbf{Resolusi \textit{Pixel Art} Konvensional pada Tekstur
+        \textit{Environment}:} Tekstur permukaan arena memakai resolusi
+        \textit{pixel art} konvensional. Hal ini menjaga tampilan dunia 3D
+        tetap serasi dengan karakter maupun objek 2D di dalam permainan
+        \cite{pambudi2026,mahadi2025}.
+  \item \textbf{\textit{Texture Filtering Nearest} saat \textit{Baking}:}
+        Ketika menjalankan \textit{texture baking} di Blender, metode
+        interpolasi tekstur disetel ke mode \textit{nearest}. Karena tidak ada
+        penghalusan (\textit{blur}), tiap piksel tetap tegas saat dipetakan ke
+        \textit{UV map} \cite{zhang2023,hogue2023}.
+  \item \textbf{\textit{Texture Filtering Nearest} pada Seluruh Aset di
+        \textit{Engine}:} Setelah aset masuk ke \textit{game engine}, mode
+        \textit{filtering nearest} kembali diaktifkan untuk semua tekstur
+        senjata maupun lingkungan. Ketajaman piksel pun terjaga selama gim
+        dimainkan \cite{ribes2026}.
+\end{enumerate}
 
-% Tambahkan sub-section jika teknologi ini memiliki sub-topik penting.
-\subsection{[Sub-topik jika diperlukan]}
+\section{Pengerjaan dan Alur Kerja Aset Senjata 3D}
 
-Jelaskan sub-topik pertama dari teknologi ini.
+Untuk kebutuhan persenjataan, penulis membuat enam jenis senjata bertema
+\textit{steampunk} yang memadukan logam kuningan (\textit{brass}), baja gelap,
+serta kayu: \textit{Assault Rifle} (AK), \textit{SMG}, \textit{Shotgun},
+\textit{Handcannon}, \textit{Grenade Launcher}, dan \textit{Saw Launcher}.
+Masing-masing senjata disiapkan hingga berbentuk \textit{sprite sheet} animasi
+serta ikon antarmuka (\textit{HUD/UI icon}).
 
-\section{[Teknologi/Konsep Kedua]}
+Proses pembuatan tiap senjata mengikuti sembilan langkah berurutan, dengan
+tiga titik persetujuan bersama \textit{Game Designer}:
 
-Jelaskan konsep dasar teknologi atau framework kedua yang digunakan.
-Sertakan definisi, tujuan penggunaan, jika diperlukan.
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=0pt]
+  \item Mempelajari \textit{concept art} dan referensi visual dari \textit{Game
+        Designer} sebagai patokan bentuk dan proporsi.
+  \item Memodelkan senjata bergaya \textit{low-poly} di Blender sesuai acuan
+        tersebut.
+  \item Mengonfirmasi tampilan \textit{mesh} kepada \textit{Game Designer}.
+  \item Memberi tekstur senjata berdasarkan referensi warna maupun material.
+  \item Mengonfirmasi hasil tekstur kepada \textit{Game Designer}.
+  \item Membuat animasi senjata di Blender, yakni pose siaga (\textit{idle}),
+        hentakan tembakan (\textit{recoil}), dan gerak \textit{reload}.
+  \item Merender animasi dari sudut pandang \textit{first-person} pada
+        resolusi serta warna bergaya \textit{pixel art}.
+  \item Menyusun hasil \textit{render} menjadi \textit{sprite sheet} di
+        Aseprite, sekaligus merapikan piksel serta menambah efek \textit{muzzle
+        flash} dan ikon senjata.
+  \item Mengonfirmasi hasil akhir \textit{sprite sheet} kepada \textit{Game
+        Designer}.
+\end{enumerate}
 
-\section{[Teknologi/Konsep Ketiga]}
+\subsection{Acuan Concept Art dan Modeling Low-Poly}
 
-Jelaskan konsep dasar teknologi atau framework ketiga yang digunakan.
+Pengerjaan dimulai dari pengamatan \textit{concept art} yang diberikan
+\textit{Game Designer}. Bentuk siluet dan komponen mekanis tiap senjata harus
+langsung terbaca dari kamera \textit{first-person} \cite{villanueva2022,hadi2025}.
+Penulis kemudian membangun model \textit{low-poly} di Blender dengan memisah
+bagian utama, yakni laras (\textit{barrel}), badan senjata (\textit{receiver}),
+magazen, \textit{handguard}, pelatuk, dan popor (\textit{stock}). Komponen
+khas juga ikut dibuat terpisah, termasuk silinder pelontar pada \textit{Grenade
+Launcher} serta tabung energi dan indikator tekanan pada \textit{Saw Launcher}
+\cite{blain2023,herlijanto2024}.
 
-\subsection{[Sub-topik 3.x.1]}
+Topologi dibuat berbasis \textit{quad} dengan jumlah poligon yang rendah,
+seperti tampak pada mode \textit{wireframe} maupun \textit{flat mesh}. Struktur
+ini membuat ukuran aset ringan dan memudahkan revisi saat sesi konfirmasi
+\textit{mesh} bersama \textit{Game Designer} \cite{arifudin2025,arianto2024}.
+Gambar~\ref{fig:ak_wire_flat} menunjukkan detail \textit{wireframe} dan
+\textit{flat mesh} \textit{Assault Rifle}. Lima senjata lainnya ditampilkan
+pada Gambar~\ref{fig:weapons_wire_flat_1} dan Gambar~\ref{fig:weapons_wire_flat_2}.
 
-Jelaskan sub-topik pertama.
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/wire_assault_rifle.png}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/ak_flat.png}
+  \end{minipage}
+  \caption{Tampilan \textit{wireframe} dan \textit{flat mesh} pada aset \textit{Assault Rifle}}
+  \label{fig:ak_wire_flat}
+\end{figure}
 
-\subsection{[Sub-topik 3.x.2]}
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/wire_smg.png}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/smg_flat.png}
+  \end{minipage}\\[6pt]
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/wire_shotgun.png}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/shotgun_flat.png}
+  \end{minipage}\\[6pt]
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/wire_handcannon.png}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/handcannon_flat.png}
+  \end{minipage}
+  \caption{Tampilan \textit{wireframe} dan \textit{flat mesh} pada \textit{SMG}, \textit{Shotgun}, dan \textit{Handcannon}}
+  \label{fig:weapons_wire_flat_1}
+\end{figure}
 
-Jelaskan sub-topik kedua.
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/wire_grenade_launcher.png}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/grenade_flat.png}
+  \end{minipage}\\[6pt]
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/wire_saw_launcher.png}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/saw_flat.png}
+  \end{minipage}
+  \caption{Tampilan \textit{wireframe} dan \textit{flat mesh} pada \textit{Grenade Launcher} dan \textit{Saw Launcher}}
+  \label{fig:weapons_wire_flat_2}
+\end{figure}
 
-% Tambahkan section lebih lanjut sesuai jumlah teknologi yang digunakan.
+\subsection{Texturing dan Penyesuaian Material Senjata}
+
+Begitu bentuk \textit{mesh} disetujui \textit{Game Designer}, pengerjaan
+berlanjut ke tahap \textit{texturing} sesuai panduan warna dan karakter
+material. Keenam senjata memakai warna kuningan (\textit{brass}) dan besi gelap
+sebagai aksen logam, dipadukan serat kayu pada bagian pegangan serta popor.
+Keseragaman palet tersebut menjaga tampilan senjata tetap senada di dalam gim.
+
+Kontras antara bidang terang dan bayangan juga diatur agar detail bentuk tidak
+hilang saat dirender pada resolusi rendah \cite{herlijanto2024,rustembek2026}.
+Hasil \textit{texturing} tersebut kemudian ditinjau ulang bersama \textit{Game
+Designer} sebelum masuk ke tahap animasi. Gambar~\ref{fig:weapons_textured}
+memperlihatkan hasil \textit{texturing} untuk seluruh senjata.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/textured_assault_rifle.png}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/textured_smg.png}
+  \end{minipage}\\[6pt]
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/textured_shotgun.png}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/textured_handcannon.png}
+  \end{minipage}\\[6pt]
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/textured_grenade_launcher.png}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/textured_saw_launcher.png}
+  \end{minipage}
+  \caption{Hasil \textit{texturing} 3D keenam aset senjata pada proyek \textit{Noestic Project}}
+  \label{fig:weapons_textured}
+\end{figure}
+
+\subsection{Animasi, Rendering, dan Konversi Sprite Sheet di Aseprite}
+
+Tahap berikutnya adalah memberi animasi pada tiap senjata di Blender dari sudut
+pandang kamera \textit{first-person} \cite{brubaker2024}. Gerakan yang dibuat
+mencakup pose \textit{idle}, hentakan mundur (\textit{recoil}) saat menembak,
+dan gerak turun untuk pergantian senjata maupun \textit{reload}. Rangkaian
+animasi itu dirender menjadi gambar 2D beresolusi rendah dengan kontras warna
+tajam agar mendekati tampilan \textit{pixel art} \cite{hsieh2024,coutinho2022}.
+Contoh satu \textit{frame} hasil \textit{render} keenam senjata tampak pada
+Gambar~\ref{fig:weapons_frames}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.31\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/assaultrifleautoframes0001.png}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.31\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/smgframes0001.png}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.31\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/shotgunframes0001.png}
+  \end{minipage}\\[6pt]
+  \begin{minipage}[b]{0.31\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/handcannon0001.png}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.31\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/grenadelauncherframes0001.png}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.31\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/sawlauncher0001.png}
+  \end{minipage}
+  \caption{Hasil \textit{rendering} 2D sudut pandang \textit{first-person} pada keenam senjata}
+  \label{fig:weapons_frames}
+\end{figure}
+
+Seluruh \textit{frame} hasil \textit{render} lalu dibawa ke \textbf{Aseprite}
+untuk digabung menjadi \textit{sprite sheet}. Di aplikasi itu penulis
+membersihkan tepi piksel dan menambahkan efek \textit{muzzle flash} bergaya
+\textit{pixel art}, contohnya pada \textit{Assault Rifle}, \textit{SMG},
+\textit{Shotgun}, maupun \textit{Handcannon}. Untuk \textit{Saw Launcher},
+\textit{sprite sheet} memuat 14 \textit{frame} animasi pelontaran mata gergaji.
+Sementara itu, \textit{Grenade Launcher} memakai 12 \textit{frame} untuk siklus
+tembakan dan \textit{recoil}. Susunan \textit{sprite sheet} keenam senjata
+disajikan pada Gambar~\ref{fig:sheets_1}, Gambar~\ref{fig:sheets_2}, dan
+Gambar~\ref{fig:sheets_3}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[height=4.3cm, keepaspectratio]{assets/gambar/bab3/assaultrifleautoframes0001_sheet_export.png}\\[8pt]
+  \includegraphics[height=4.3cm, keepaspectratio]{assets/gambar/bab3/smgframes0001_sheet_export_fixed.png}
+  \caption{Hasil \textit{sprite sheet} animasi pada \textit{Assault Rifle} dan \textit{SMG}}
+  \label{fig:sheets_1}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[height=4.3cm, keepaspectratio]{assets/gambar/bab3/shotgunframes0001_sheet_export.png}\\[8pt]
+  \includegraphics[height=4.3cm, keepaspectratio]{assets/gambar/bab3/handcannon0001_sheet_export.png}
+  \caption{Hasil \textit{sprite sheet} animasi pada \textit{Shotgun} dan \textit{Handcannon}}
+  \label{fig:sheets_2}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[height=4.3cm, keepaspectratio]{assets/gambar/bab3/grenadelauncherframes0001_sheet_export.png}\\[8pt]
+  \includegraphics[height=4.8cm, keepaspectratio]{assets/gambar/bab3/sawlauncher0001_sheet_export.png}
+  \caption{Hasil \textit{sprite sheet} animasi pada \textit{Grenade Launcher} dan \textit{Saw Launcher}}
+  \label{fig:sheets_3}
+\end{figure}
+
+Di samping animasi \textit{first-person}, penulis juga menyiapkan ikon senjata
+tampak samping bergaya \textit{pixel art} untuk kebutuhan HUD/UI pemilihan
+senjata \cite{hadi2025}. Wujud keenam ikon itu terlihat pada
+Gambar~\ref{fig:weapons_icons}. Sebelum dipakai oleh tim pemrograman di dalam
+gim, seluruh aset akhir tersebut ditinjau bersama \textit{Game Designer}
+\cite{machado2024}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.31\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/assaultrifleauto_icon.png}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.31\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/smg_icon.png}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.31\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/shotgunicon.png}
+  \end{minipage}\\[6pt]
+  \begin{minipage}[b]{0.31\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/handcannon_icon.png}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.31\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/grenadelauncher_icon.png}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.31\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/saw_launcher_icon.png}
+  \end{minipage}
+  \caption{Ikon HUD/UI bergaya \textit{pixel art} untuk keenam aset senjata}
+  \label{fig:weapons_icons}
+\end{figure}
+
+\section{Pengerjaan dan Alur Kerja Aset Lingkungan (Environment)}
+
+Pembangunan \textit{environment} bertujuan menghadirkan arena bermain 3D yang
+mendukung gerakan cepat pemain, yakni \textit{wallrun}, lompatan antarplatform,
+serta pertempuran di area terbuka dan koridor tebing. Bentuk arena ini mengacu
+pada \textit{level design} dari \textit{Game Designer}, sedangkan teksturnya
+disuplai oleh \textit{2D Artist}.
+
+Secara garis besar, pembuatan \textit{environment} melewati sembilan tahapan
+berikut:
+
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=0pt]
+  \item Mempelajari \textit{level design} dan \textit{concept art} dari
+        \textit{Game Designer} sebagai patokan tata letak arena.
+  \item Membuat model kasar (\textit{greyboxing}) di Blender bersubdivisi
+        rendah agar geometri tetap ringan dan gampang diubah.
+  \item Menguji hasil \textit{greyboxing} di dalam gim untuk memastikan skala
+        serta alur gerak sudah disetujui \textit{Game Designer}.
+  \item Menambahkan aset pelengkap berupa \textit{foliage} (semak dan vegetasi
+        kering), bebatuan, serta dinding \textit{wallrun}.
+  \item Mengonfirmasi tampilan geometri lingkungan lengkap kepada \textit{Game
+        Designer}.
+  \item Memasang tekstur beresolusi \textit{pixel art} konvensional dari
+        \textit{2D Artist} memakai \textit{Shader Nodes} Blender, mengelompokkan
+        permukaan arena (area tinggi, area rendah, dinding, serta lantai) agar
+        materialnya terpisah, lalu menjalankan \textit{texture baking} dengan
+        \textit{texture filtering} \textit{nearest}.
+  \item Mengonfirmasi hasil \textit{texturing} dan \textit{baking} bersama
+        \textit{Game Designer}.
+  \item Mengimpor \textit{environment} ke dalam \textit{game engine} dengan
+        setelan \textit{texture filtering} \textit{nearest} aktif pada seluruh
+        aset.
+  \item Mengonfirmasi hasil akhir arena langsung di dalam gim bersama
+        \textit{Game Designer}.
+\end{enumerate}
+
+\subsection{Level Design, Greyboxing, dan Penambahan Aset Pendukung}
+
+Langkah pertama pada produksi lingkungan adalah menerjemahkan \textit{level
+design} dari \textit{Game Designer} menjadi model \textit{greyboxing}
+bersubdivisi rendah di Blender \cite{mahadi2025,dedonato2026}. Arena dibuat
+menyerupai lembah tertutup dengan tebing tinggi di sekelilingnya. Di dalamnya
+terdapat tanjakan, jembatan penghubung, serta perbedaan elevasi dataran guna
+mendukung navigasi maupun dinamika tembak-menembak \cite{krukowski2025}.
+
+Setelah selesai, model \textit{greyboxing} diuji langsung di dalam gim untuk
+mengecek ukuran karakter, jangkauan lompatan, serta kejelasan rute bermain
+\cite{krukowski2025,machado2024}. Begitu rancangannya disetujui \textit{Game
+Designer}, penulis menambahkan detail bebatuan, semak \textit{foliage}, dan
+bidang tembok \textit{wallrun}. Panel \textit{wallrun} memakai pembagian kisi
+yang lebih teratur di dinding tebing agar jalur lari dinding mudah dikenali
+pemain. Tampak atas (\textit{top view}) dan perspektif \textit{wireframe}
+lingkungan tertera pada Gambar~\ref{fig:env_top_view} dan
+Gambar~\ref{fig:env_wire_persp}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/wire_top_view_env.png}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{assets/gambar/bab3/flat_top_view_env.png}
+  \end{minipage}
+  \caption{Tampak atas \textit{environment} dalam mode \textit{wireframe} dan \textit{flat greyboxing}}
+  \label{fig:env_top_view}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{assets/gambar/bab3/wire_env.png}
+  \caption{Tampilan perspektif \textit{wireframe} \textit{environment} beserta jalur tebing dan tembok \textit{wallrun}}
+  \label{fig:env_wire_persp}
+\end{figure}
+
+\subsection{Pengaturan Shader Nodes, Texturing, Texture Baking, dan Impor ke Engine}
+
+Sesudah geometri arena dan aset pendukung disetujui \textit{Game Designer},
+penulis menerima paket tekstur beresolusi \textit{pixel art} konvensional dari
+\textit{2D Artist} \cite{pambudi2026}. Di Blender, bidang arena dikelompokkan
+berdasarkan fungsinya (area tinggi, area rendah, dinding, dan lantai). Penulis
+lalu merangkai material pada \textit{Shader Nodes} agar tekstur tanah, tebing
+batu, susunan bata dinding \textit{wallrun}, maupun vegetasi \textit{foliage}
+dapat diatur secara terpisah \cite{blain2023}.
+
+Tahap material ditutup dengan \textit{texture baking} memakai \textit{texture
+filtering} \textit{nearest}. Pengaturan itu menjaga piksel hasil \textit{bake}
+tetap tajam saat masuk ke \textit{game engine} \cite{zhang2023,hogue2023,rustembek2026}.
+Ketika aset sudah diimpor ke \textit{engine}, mode \textit{filtering nearest}
+kembali diperiksa pada seluruh material agar permukaan arena tidak tampak kabur
+dari sudut pandang pemain \cite{ribes2026}. Hasil \textit{environment} setelah
+\textit{baking} dan tampilannya di \textit{ground level} ditunjukkan pada
+Gambar~\ref{fig:env_textured} dan Gambar~\ref{fig:env_ground_level}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{assets/gambar/bab3/textured_env.png}
+  \caption{Tampilan keseluruhan \textit{environment} setelah proses \textit{texturing} dan \textit{texture baking}}
+  \label{fig:env_textured}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{assets/gambar/bab3/ground_level_env.png}
+  \caption{Tampilan perspektif \textit{ground level} yang memperlihatkan tekstur bebatuan, \textit{foliage}, dan tembok \textit{wallrun} berfilter \textit{nearest}}
+  \label{fig:env_ground_level}
+\end{figure}
+
+\section{Ringkasan Alur Kerja Senjata dan Environment}
+
+Perbandingan tahapan produksi antara aset senjata dan aset \textit{environment}
+yang dikerjakan selama Kerja Praktik dirangkum pada
+Tabel~\ref{tab:ringkasan_alur_kerja}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Ringkasan alur kerja pembuatan aset senjata dan \textit{environment}}
+  \label{tab:ringkasan_alur_kerja}
+  \begin{tblr}{
+    colspec = {X[0.9,l] X[1.55,l] X[1.65,l]},
+  }
+    Tahap & Alur Aset Senjata (6 Senjata) & Alur Aset \textit{Environment} \\
+    Acuan Awal & \textit{Concept art} \& referensi dari \textit{Game Designer}. & \textit{Level design} \& \textit{concept art} dari \textit{Game Designer}. \\
+    Pemodelan & \textit{Modeling low-poly} di Blender lalu konfirmasi \textit{mesh}. & \textit{Greyboxing} subdivisi rendah, uji di gim, tambah \textit{foliage}, bebatuan, dan tembok \textit{wallrun}, lalu konfirmasi tampilan. \\
+    Material \& Tekstur & \textit{Texturing} bernuansa \textit{steampunk} sesuai referensi lalu konfirmasi tekstur. & Tekstur dari \textit{2D Artist} (resolusi \textit{pixel art}), pengelompokan permukaan (area tinggi, rendah, dinding, lantai), \textit{Shader Nodes} Blender, dan \textit{texture baking} (\textit{nearest}), lalu konfirmasi tampilan. \\
+    Output \& Integrasi & Animasi kamera \textit{first-person}, \textit{rendering}, konversi ke \textit{sprite sheet} \& ikon HUD di Aseprite. & Impor \textit{environment} ke \textit{engine} dengan \textit{texture filtering nearest}. \\
+    Verifikasi Akhir & Konfirmasi hasil \textit{sprite sheet} kepada \textit{Game Designer}. & Konfirmasi hasil akhir di dalam gim kepada \textit{Game Designer}. \\
+  \end{tblr}
+\end{table}

@@ -1,20 +1,18 @@
 %============================================================
 % RUNNER: BUKU KERJA PRAKTIK
-% Compile: make buku
-%
-% Struktur halaman (prelim = romawi, mengikuti Pasal 4.2.1):
-%  i    Sampul (nomor tidak ditampilkan)
-%  ii   Halaman kosong
-%  iii  Halaman Judul Dalam (tanpa nomor, Pasal 4.2.2 4b)
-%  iv   Halaman kosong
-%  v    Lembar Pengesahan Internal / PENS (tanpa nomor)
-%  vi   Halaman kosong
+% Disamakan dengan struktur PDF referensi Prodi Teknologi Game (4 Bab):
+%  i    Sampul (tanpa nomor)
+%  ii   Halaman kosong (nomor ii)
+%  iii  Halaman Judul Dalam (nomor iii)
+%  iv   Halaman kosong (nomor iv)
+%  v    Halaman Pengesahan Internal / PENS (tanpa nomor, masuk Daftar Isi)
+%  vi   Halaman kosong (nomor vi)
 %  vii  Lembar Pengesahan Instansi / Perusahaan (tanpa nomor)
-%  viii Halaman kosong
+%  viii Halaman kosong (nomor viii)
 %  ix   Abstrak (nomor mulai tampil)
-%  ...  Daftar Isi, Kata Pengantar, Daftar Gambar, Daftar Tabel,
-%       Daftar Lampiran (setiap bagian mulai halaman ganjil)
-%  ---  BAB 1: angka Arab mulai 1
+%  ...  Kata Pengantar, Daftar Isi, Daftar Gambar
+%  ---  BAB 1 - BAB 4: angka Arab mulai 1
+%  ---  Daftar Pustaka & Lampiran
 %============================================================
 
 \documentclass[10pt, a5paper, twoside, openright, fleqn]{report}
@@ -27,7 +25,6 @@
 %                             % (pages/pengesahan_internal_ttd.pdf)
 % \pengesahaninstansipdftrue  % Pakai PDF Lembar Pengesahan Instansi bertanda tangan & stempel
 %                             % (pages/pengesahan_instansi_ttd.pdf)
-
 \input{config/packages}
 \input{config/fonts}         % ukuran font per peruntukan
 \input{config/formatting}
@@ -39,57 +36,58 @@
 
 \hypersetup{pageanchor=false}
 
-% -- Halaman i: Cover (romawi i, tanpa header/footer) -----
-% PENTING: kpruler diset GLOBAL sebelum cover.
-% \begin{titlepage} di cover_buku.tex otomatis override dengan \thispagestyle{empty}
-% sehingga cover tidak punya header/footer.
-% Setelah \end{titlepage}, global pagestyle tetap kpruler.
+% -- Halaman i: Cover -----------------------------------------
 \pagenumbering{roman}
 \setcounter{page}{1}
 \pagestyle{kpruler}
 \input{formats/cover_buku}
 
-% -- Halaman ii: Blank, dibuat otomatis oleh \cleardoublepage -----
-% (pakai mekanisme yg SAMA persis dgn hal. iv yang sudah terbukti benar)
+% -- Halaman ii: Halaman kosong -------------------------------
 \makeatletter\@mainmatterfalse\makeatother
 \cleardoublepage
 
-% -- Halaman iii: Halaman Judul Dalam (romawi iii, tanpa header/footer)
-\input{formats/halaman_judul}  % TIDAK ada \newpage lagi di dalam file ini
+% -- Halaman iii: Halaman Judul Dalam -------------------------
+\phantomsection
+\addcontentsline{toc}{chapter}{LAPORAN KERJA PRAKTIK}
+\input{formats/halaman_judul}
 
-% -- Halaman iii: Lembar Pengesahan Internal ------------------
-% (halaman ii = blank dengan kpruler)
+% -- Halaman iv: Halaman kosong -------------------------------
 \cleardoublepage
+
+% -- Halaman v: Halaman Pengesahan Internal (PENS) ------------
+\phantomsection
+\addcontentsline{toc}{chapter}{HALAMAN PENGESAHAN}
 \ifpengesahaninternalpdf
   \includepdf[pages=-]{\FilePengesahanInternalPDF}
 \else
   \input{formats/pengesahan_internal}
 \fi
 
-% -- Halaman vii: Lembar Pengesahan Instansi ------------------
-% (halaman vi = blank)
+% -- Halaman vi: Halaman kosong -------------------------------
 \cleardoublepage
+
+% -- Halaman vii: Lembar Pengesahan Instansi ------------------
 \ifpengesahaninstansipdf
   \includepdf[pages=-]{\FilePengesahanInstansiPDF}
 \else
   \input{formats/pengesahan_instansi}
 \fi
 
-% -- Halaman ix: Abstrak ---------------------------------------
-% (halaman viii = blank)
+% -- Halaman viii: Halaman kosong -----------------------------
 \cleardoublepage
+
+% -- Halaman ix: Abstrak --------------------------------------
 \makeatletter\@mainmattertrue\makeatother
 \input{pages/abstrak}
 
-% -- Urutan Pasal 4.2.1: Daftar Isi, Kata Pengantar, Daftar ---
-% -- Gambar, Daftar Tabel, Daftar Lampiran ---------------------
+% -- Kata Pengantar, Daftar Isi, Daftar Gambar ----------------
+\cleardoublepage
+\input{pages/kata_pengantar}
+
 \cleardoublepage
 \phantomsection
 \addcontentsline{toc}{chapter}{DAFTAR ISI}
 \tableofcontents
-
-\cleardoublepage
-\input{pages/kata_pengantar}
 
 \cleardoublepage
 \phantomsection
@@ -99,17 +97,7 @@
 \listoffigures
 \endgroup
 
-\cleardoublepage
-\phantomsection
-\addcontentsline{toc}{chapter}{DAFTAR TABEL}
-\begingroup
-\renewcommand*{\addvspace}[1]{}
-\listoftables
-\endgroup
-
-\input{pages/daftar_lampiran}
-
-% -- Bab 1+: Arabic dari 1, pageanchor aktif ------------------
+% -- Bab 1 - Bab 4: Arabic dari 1, pageanchor aktif -----------
 \cleardoublepage
 \pagenumbering{arabic}
 \setcounter{page}{1}
@@ -121,14 +109,13 @@
 \input{chapters/bab2}
 \input{chapters/bab3}
 \input{chapters/bab4}
-\input{chapters/bab5}
 
 % -- Daftar Pustaka -------------------------------------------
 \cleardoublepage
 \phantomsection
 \addcontentsline{toc}{chapter}{DAFTAR PUSTAKA}
 \renewcommand{\bibname}{DAFTAR PUSTAKA}
-\bibliographystyle{refs/IEEEtranN} % format IEEE, nomor urut kemunculan
+\bibliographystyle{refs/IEEEtranN}
 \bibliography{refs/references}
 
 % -- Lampiran -------------------------------------------------

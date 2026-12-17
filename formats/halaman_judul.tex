@@ -1,49 +1,64 @@
 %============================================================
 % HALAMAN JUDUL DALAM BUKU KP
-% Header/footer ditangani oleh pagestyle kpruler.
-% Mendukung 1, 2, atau 3 mahasiswa.
+% Disamakan dengan PDF referensi: logo kiri atas + blok teks kanan,
+% kotak rounded rectangle untuk judul, Oleh (nama kiri, NRP kanan),
+% dan footer institusi di bagian bawah dengan nomor halaman romawi.
 %============================================================
-\thispagestyle{empty}
+\thispagestyle{kpruler}
+
+\noindent
+\begin{minipage}[c]{0.22\textwidth}
+  \includegraphics[height=1.7cm, keepaspectratio]{assets/pens/logo_pens.png}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.75\textwidth}
+  \centering
+  {\FontJudulDalamLabel\bfseries LAPORAN KERJA PRAKTIK\par}
+  \vspace{0.05cm}
+  {\FontJudulDalamLabel\bfseries [\MakeUppercase{\NamaPerusahaan}]\par}
+  \vspace{0.05cm}
+  {\FontJudulDalamLabel\bfseries [\MakeUppercase{\PeriodeKP}]\par}
+\end{minipage}
+
+\vspace{0.8cm}
 
 \begin{center}
-  \vspace{0.3cm}
+  \begin{tikzpicture}
+    \node[
+      draw=black,
+      line width=1.6pt,
+      rounded corners=14pt,
+      inner xsep=14pt,
+      inner ysep=16pt,
+      text width=0.88\textwidth,
+      align=center
+    ] {%
+      \FontJudulDalamJudul\bfseries
+      \hyphenpenalty=10000
+      \exhyphenpenalty=10000
+      ``\MakeUppercase{\JudulKP}''%
+    };
+  \end{tikzpicture}
 
-  {\FontJudulDalamLabel\bfseries LAPORAN KERJA PRAKTIK\par}
-  \vspace{1cm}
-
-  \begin{minipage}{0.92\textwidth}
-    \centering
-    {\FontJudulDalamJudul\bfseries\MakeUppercase{\JudulKP}\par}
-  \end{minipage}
-  
-  \vspace{0.8cm}
-  {\FontJudulDalamIsi\bfseries Periode \PeriodeKP\par}
-
-  \vfill
-
-  \includegraphics[height=5.5cm]{assets/pens/logo_pens.png}\par
-
-  \vfill
-
+  \vspace{0.7cm}
   {\FontJudulDalamIsi\bfseries Oleh:\par}
-  \vspace{0.3cm}
+  \vspace{0.4cm}
 
-  \begin{tabular}{@{}p{5.5cm}l@{}}
-    \bfseries\FontJudulDalamIsi \NamaMahasiswaSatu & \bfseries\FontJudulDalamIsi NRP. \NRPSatu \\
+  \begin{tabular}{@{}p{5.5cm}r@{}}
+    \bfseries\FontJudulDalamIsi \NamaMahasiswaSatu & \bfseries\FontJudulDalamIsi (\NRPSatu) \\
     \ifcsvoid{NamaMahasiswaDua}{}{%
-      \bfseries\FontJudulDalamIsi \NamaMahasiswaDua & \bfseries\FontJudulDalamIsi NRP. \NRPDua \\
+      \bfseries\FontJudulDalamIsi \NamaMahasiswaDua & \bfseries\FontJudulDalamIsi (\NRPDua) \\
     }
     \ifcsvoid{NamaMahasiswaTiga}{}{%
-      \bfseries\FontJudulDalamIsi \NamaMahasiswaTiga & \bfseries\FontJudulDalamIsi NRP. \NRPTiga \\
+      \bfseries\FontJudulDalamIsi \NamaMahasiswaTiga & \bfseries\FontJudulDalamIsi (\NRPTiga) \\
     }
   \end{tabular}
 
   \vfill
 
-  {\FontJudulDalamIsi\bfseries \MakeUppercase{\JenjangProdi} \MakeUppercase{\NamaProdi}\par}
-  {\FontJudulDalamIsi\bfseries \MakeUppercase{\NamaDepartemen}\par}
-  {\FontJudulDalamIsi\bfseries POLITEKNIK ELEKTRONIKA NEGERI SURABAYA\par}
-  {\FontJudulDalamIsi\bfseries \TahunKP\par}
-
+  {\FontJudulDalamFooter\bfseries Program Studi \JenjangProdi\ \NamaProdi\par}
+  {\FontJudulDalamFooter\bfseries \NamaDepartemen\par}
+  {\FontJudulDalamFooter\bfseries Politeknik Elektronika Negeri Surabaya\par}
+  {\FontJudulDalamFooter\bfseries \TahunKP\par}
 \end{center}
-\thispagestyle{empty} % tanpa nomor halaman (Pasal 4.2.2 no. 4b)
+\thispagestyle{kpruler}

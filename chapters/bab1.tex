@@ -1,99 +1,166 @@
 %============================================================
 % BAB 1: PENDAHULUAN
 %   1.1 Latar Belakang
-%   1.2 Rumusan Masalah
-%   1.3 Batasan Masalah
-%   1.4 Tujuan
-%       1.4.1 Tujuan Proyek [Nama Proyek 1]
-%       1.4.2 Tujuan Proyek [Nama Proyek 2] (hapus jika hanya 1 proyek)
-%   1.5 Manfaat
-%       1.5.1 Manfaat Proyek [Nama Proyek 1]
-%       1.5.2 Manfaat Proyek [Nama Proyek 2] (hapus jika hanya 1 proyek)
-%   1.6 Sistematika Penulisan
+%   1.2 Perumusan Masalah
+%   1.3 Tujuan dan Manfaat
+%       1.3.1 Tujuan
+%       1.3.2 Manfaat
+%   1.4 Ruang Lingkup Pembahasan
+%   1.5 Sistematika Penulisan
 %============================================================
 \chapter{PENDAHULUAN}
 
 \section{Latar Belakang}
 
-Deskripsikan latar belakang pemilihan tempat dan topik kerja praktik. Jelaskan
-konteks industri atau institusi tempat KP dilaksanakan, permasalahan yang ada,
-relevansi dengan program studi, serta gambaran umum proyek yang dikerjakan.
-Latar belakang yang baik mampu menjelaskan urgensi dan motivasi pelaksanaan
-kerja praktik ini.
+Proyek gim \textit{Noestic Project} di \NamaPerusahaan\ mengusung genre
+\textit{first-person shooter} (FPS) dengan tampilan 2.5D bergaya
+\textit{pixel art}. Untuk mendukung gaya visual tersebut, tim produksi tidak
+menggambar \textit{2D sprite} senjata satu per satu secara manual. Sebagai
+gantinya, model tiga dimensi dipakai sebagai bahan dasar \textit{rendering}
+agar perspektif dan pencahayaan tetap konsisten di dalam gim
+\cite{ribes2026,fukaya2025}. Cara kerja ini menuntut alur produksi yang
+seimbang antara tampilan visual, efisiensi geometri, serta kesesuaian dengan
+rancangan permainan \cite{pambudi2026,mahadi2025,villanueva2022}.
 
-\section{Rumusan Masalah}
+Selama menjalani Kerja Praktik pada periode \PeriodeKP\ sebagai
+\textit{3D Artist}, penulis bertugas memodelkan aset senjata dan lingkungan
+(\textit{environment}). Pekerjaan itu meliputi pengaturan material lewat
+\textit{Shader Nodes} Blender, pembuatan animasi serta \textit{sprite sheet} di
+Aseprite, hingga tahap \textit{texture baking} \cite{blain2023,zhang2023}. Di
+sisi teknis, \textit{concept art} dan \textit{level design} perlu
+diterjemahkan menjadi model \textit{low-poly}, lalu dipadukan dengan resolusi
+tekstur yang sesuai serta \textit{texture filtering} \textit{nearest} agar
+piksel tetap tajam \cite{arifudin2025,rustembek2026,fukaya2026}. Seluruh proses
+tersebut juga berjalan lewat koordinasi berkala bersama perancang gim maupun
+tim pemrogram \cite{machado2024}.
 
-Berdasarkan latar belakang yang telah dijelaskan, maka permasalahan yang akan
-dibahas dalam laporan kerja praktik ini dapat dirumuskan sebagai berikut.
+\section{Perumusan Masalah}
 
-\begin{enumerate}[label=\alph*., leftmargin=*, itemsep=0pt]
-  \item Rumusan masalah pertama.
-  \item Rumusan masalah kedua.
-  \item Rumusan masalah ketiga.
+Merujuk pada latar belakang di atas, persoalan utama yang dibahas dalam laporan
+Kerja Praktik ini meliputi:
+
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=0pt]
+  \item Bagaimana menerjemahkan \textit{concept art}, \textit{level design},
+        dan referensi dari \textit{Game Designer} menjadi aset 3D senjata serta
+        \textit{environment} bergaya 2.5D \textit{pixel art} untuk proyek
+        \textit{Noestic Project}?
+  \item Bagaimana menjaga efisiensi geometri dan kemudahan revisi melalui
+        teknik \textit{low-poly modeling} bersubdivisi rendah serta pengaturan
+        material pada \textit{Shader Nodes} Blender?
+  \item Bagaimana menyusun alur pembuatan aset senjata 3D di Blender dan Aseprite
+        hingga menjadi \textit{sprite sheet}? Hasil \textit{render} 2D tersebut
+        perlu mendekati gaya \textit{pixel art} tanpa menggambar manual.
+  \item Bagaimana menerapkan alur produksi \textit{environment} dari tahap
+        \textit{greyboxing} hingga \textit{texture baking} dan impor ke
+        \textit{engine}? Penggunaan resolusi \textit{pixel art} konvensional
+        serta \textit{texture filtering} \textit{nearest} juga harus menjaga
+        ketajaman piksel di dalam gim.
 \end{enumerate}
 
-\section{Batasan Masalah}
+\section{Tujuan dan Manfaat}
 
-Untuk memfokuskan pembahasan pada laporan kerja praktik ini, maka ditetapkan
-batasan masalah sebagai berikut:
+Kerja Praktik ini diarahkan untuk mencapai tujuan sekaligus memberi manfaat
+sebagai berikut.
+
+\subsection{Tujuan}
+
+\noindent\textbf{A. Tujuan Umum}
+
+Kerja Praktik ini bertujuan menerapkan kemampuan pemodelan 3D, pengaturan
+material, pembuatan animasi, dan alur produksi aset gim secara langsung di
+industri pada \NamaPerusahaan. Penulis secara khusus bertugas menyiapkan aset
+3D senjata maupun lingkungan yang sesuai dengan standar visual proyek
+\textit{Noestic Project}.
+
+\vspace{4pt}
+\noindent\textbf{B. Tujuan Khusus}
+
+Secara rinci, penyusunan laporan ini memiliki empat tujuan berikut:
 
 \begin{enumerate}[label=\alph*., leftmargin=*, itemsep=0pt]
-  \item Pembahasan difokuskan pada kegiatan yang dilakukan selama periode
-        \PeriodeKP\ di \NamaPerusahaan.
-  \item Batasan teknis kedua (misalnya: hanya mencakup sisi frontend/backend).
-  \item Batasan ketiga (aspek yang tidak dibahas dalam laporan ini).
-  \item Periode pengamatan dan keterlibatan dalam proyek dibatasi selama masa
-        kerja praktik.
+  \item Menghasilkan aset 3D senjata dan lingkungan yang selaras dengan
+        \textit{concept art}, \textit{level design}, serta arahan visual 2.5D
+        \textit{pixel art} dari \textit{Game Designer}.
+  \item Menerapkan teknik \textit{low-poly modeling} bersubdivisi rendah dan
+        pengaturan material lewat \textit{Shader Nodes} Blender agar aset
+        ringan serta mudah direvisi.
+  \item Menjalankan alur produksi aset senjata 3D hingga menjadi \textit{sprite
+        sheet} menggunakan Blender dan Aseprite sebagai pengganti pembuatan
+        \textit{2D sprite} manual.
+  \item Menerapkan alur produksi \textit{environment} dari \textit{greyboxing}
+        sampai impor ke \textit{engine}. Resolusi \textit{pixel art}
+        konvensional dan \textit{texture filtering} \textit{nearest} dipakai
+        untuk menjaga ketajaman piksel.
 \end{enumerate}
 
-\section{Tujuan}
+\subsection{Manfaat}
 
-Bagian ini menjelaskan tujuan dari pelaksanaan proyek kerja praktik yang
-dilakukan di \NamaPerusahaan. Tujuan yang dirumuskan tidak hanya menggambarkan
-hasil yang ingin dicapai dari sisi teknis, tetapi juga mencerminkan kontribusi
-sistem terhadap efisiensi kerja dan nilai praktis dalam dunia industri.
+Hasil Kerja Praktik dan laporan ini diharapkan berguna bagi beberapa pihak
+berikut:
 
-% Jika hanya satu proyek, hapus sub-section 1.4.2 dan ubah 1.4.1 jadi narasi langsung.
-\subsection{Tujuan Proyek [Nama Proyek 1]}
+\vspace{4pt}
+\noindent\textbf{A. Manfaat bagi Mahasiswa}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=0pt]
+  \item Mengasah keterampilan praktis dalam pemodelan \textit{low-poly},
+        animasi, \textit{rendering sprite sheet}, dan \textit{texture baking}
+        menggunakan Blender serta Aseprite.
+  \item Memahami perbedaan kebutuhan teknis antara aset 3D bergaya 2.5D
+        \textit{pixel art} dan aset gim 3D FPS konvensional.
+  \item Memperoleh pengalaman kolaborasi lintas divisi bersama \textit{Game
+        Designer}, \textit{2D Artist}, serta tim \textit{Programmer} di studio
+        gim profesional.
+\end{enumerate}
 
-\begin{itemize}[leftmargin=*, itemsep=0pt]
-  \item Tujuan pertama proyek.
-  \item Tujuan kedua proyek.
-  \item Tujuan ketiga proyek.
-\end{itemize}
+\noindent\textbf{B. Manfaat bagi Perusahaan}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=0pt]
+  \item Membantu pemenuhan kebutuhan aset senjata maupun \textit{environment}
+        pada proyek \textit{Noestic Project} secara terjadwal.
+  \item Menghasilkan acuan alur produksi aset 3D ke \textit{2D sprite sheet}
+        yang rapi sehingga proses iterasi visual dapat berjalan lebih cepat.
+\end{enumerate}
 
-\subsection{Tujuan Proyek [Nama Proyek 2]}
+\noindent\textbf{C. Manfaat bagi Kampus}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=0pt]
+  \item Menyelaraskan kompetensi mahasiswa Program Studi \JenjangProdi\
+        \NamaProdi\ dengan tuntutan produksi aset di industri gim saat ini.
+  \item Menambah bahan rujukan akademik mengenai penerapan \textit{pipeline}
+        aset 3D untuk gim bergaya 2.5D \textit{pixel art}.
+\end{enumerate}
 
-\begin{itemize}[leftmargin=*, itemsep=0pt]
-  \item Tujuan pertama proyek kedua.
-  \item Tujuan kedua proyek kedua.
-\end{itemize}
+\noindent\textbf{D. Manfaat bagi Pembaca}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=0pt]
+  \item Menyajikan gambaran praktis mengenai peran serta alur kerja seorang
+        \textit{3D Artist} dalam produksi gim 2.5D \textit{pixel art}.
+  \item Menjadi panduan terapan bagi mahasiswa lain yang akan memakai Blender
+        dan Aseprite untuk membuat \textit{sprite sheet}. Teknik \textit{texture
+        baking} berfilter \textit{nearest} juga dapat dipelajari dari alur ini.
+\end{enumerate}
 
-\section{Manfaat}
+\section{Ruang Lingkup Pembahasan}
 
-Pelaksanaan kerja praktik di \NamaPerusahaan\ tidak hanya bertujuan untuk
-memenuhi kewajiban akademik, tetapi juga memberikan manfaat nyata baik dari
-sisi teknis, operasional, maupun strategis. Berikut adalah manfaat utama dari
-masing-masing proyek:
+Agar pembahasan tetap terfokus, ruang lingkup laporan dibatasi pada empat
+aspek berikut:
 
-% Jika hanya satu proyek, hapus sub-section 1.5.2 dan ubah 1.5.1 jadi narasi langsung.
-\subsection{Manfaat Proyek [Nama Proyek 1]}
-
-\begin{itemize}[leftmargin=*, itemsep=0pt]
-  \item \textbf{Manfaat Pertama.} Deskripsi manfaat pertama.
-  \item \textbf{Manfaat Kedua.} Deskripsi manfaat kedua.
-  \item \textbf{Manfaat Ketiga.} Deskripsi manfaat ketiga.
-\end{itemize}
-
-\subsection{Manfaat Proyek [Nama Proyek 2]}
-
-\begin{itemize}[leftmargin=*, itemsep=0pt]
-  \item \textbf{Manfaat Pertama.} Deskripsi manfaat pertama proyek kedua.
-  \item \textbf{Manfaat Kedua.} Deskripsi manfaat kedua proyek kedua.
-\end{itemize}
+\begin{enumerate}[label=\alph*., leftmargin=*, itemsep=0pt]
+  \item \textbf{Batasan Peran:} Pembahasan hanya mengulas pekerjaan penulis
+        sebagai \textit{3D Artist} di \NamaPerusahaan\ pada proyek
+        \textit{Noestic Project} selama periode \PeriodeKP.
+  \item \textbf{Batasan Perangkat Lunak:} Produksi aset memakai Blender untuk
+        pemodelan, pengaturan \textit{Shader Nodes}, animasi,
+        \textit{rendering}, serta \textit{texture baking}, dan Aseprite untuk
+        mengolah \textit{sprite sheet}.
+  \item \textbf{Batasan Teknis:} Uraian berfokus pada pembuatan aset senjata 3D
+        menjadi \textit{sprite sheet} serta pembangunan \textit{environment}
+        hingga impor ke \textit{engine}. Pengaturan resolusi dan \textit{texture
+        filtering} \textit{nearest} ikut dibahas pada kedua alur tersebut.
+  \item \textbf{Pengecualian:} Laporan tidak membahas pemrograman mekanik
+        \textit{gameplay} ataupun kecerdasan buatan musuh. Pembuatan
+        \textit{concept art} dan tekstur 2D mentah oleh divisi lain juga tidak
+        dibahas rinci.
+\end{enumerate}
 
 \section{Sistematika Penulisan}
 
-Berikut sistematika penulisan pada laporan kerja praktik ini:
+Laporan Kerja Praktik ini disusun dengan urutan bab sebagai berikut:
 
 \input{\SistematikaFile}

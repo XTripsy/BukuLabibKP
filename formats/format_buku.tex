@@ -1,16 +1,11 @@
 %============================================================
 % FORMAT: BUKU KERJA PRAKTIK
-% Aturan layout khusus Buku KP PENS.
-%
-% Kertas  : A5 (148 mm x 210 mm)
-% Font    : 10pt normal, BAB 12pt (diset di formatting.tex)
-% Spasi   : 1 spasi (single)
-% Cetak   : Bolak-balik (twoside), halaman ganjil = depan
-% Margin  : Mirror -- sisi jilid 2.5 cm, sisi luar 2 cm
-%   Atas  : 2.5 cm
-%   Bawah : 2.0 cm
-%   Inner : 2.5 cm (sisi jilid -- kiri halaman ganjil)
-%   Outer : 2.0 cm (sisi luar)
+% Disamakan dengan format PDF referensi Prodi Teknologi Game PENS:
+%   Kertas  : A5 (148 mm x 210 mm)
+%   Font    : 10pt Times New Roman
+%   Spasi   : 1.15
+%   Cetak   : Bolak-balik (twoside), halaman ganjil = depan
+%   Margin  : Mirror -- inner 2.5 cm, outer 2.0 cm, top 2.5 cm, bottom 2.0 cm
 %============================================================
 
 % -- Geometri: A5, double-sided, mirror margin -----------------
@@ -19,12 +14,12 @@
   twoside,
   top    = 2.5cm,
   bottom = 2.0cm,
-  inner  = 2.5cm,   % Margin sisi jilid (kiri halaman ganjil)
-  outer  = 2.0cm    % Margin luar (kanan halaman ganjil)
+  inner  = 2.5cm,
+  outer  = 2.0cm
 }
 
-% -- Spasi Baris: 1 spasi (single) ----------------------------
-\singlespacing
+% -- Spasi Baris: 1.15 sesuai PDF referensi -------------------
+\setstretch{1.15}
 
-% -- Indentasi Paragraf ----------------------------------------
-\setlength{\parindent}{1.0cm}
+% -- Indentasi Paragraf ---------------------------------------
+\setlength{\parindent}{0.75cm}

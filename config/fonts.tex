@@ -1,43 +1,40 @@
 %============================================================
 % UKURAN FONT
-% Semua ukuran font template ada di sini, satu macro per
-% peruntukan. Ubah satu baris, berlaku di semua halaman yang
-% memakai peran tersebut. Ukuran yang sama tetapi peruntukannya
-% berbeda tetap punya macro sendiri, agar bisa diubah terpisah.
-%
-% Format: \fontsize{ukuran huruf}{jarak baris}\selectfont (pt)
-% Di-input setelah config/packages.tex dan sebelum
-% config/formatting.tex di main_buku.tex.
+% Disamakan dengan ukuran font pada PDF referensi Prodi Teknologi Game:
+%   - Cover: KERJA PRAKTIK 14pt, Judul & Footer 12pt, Nama/Pembimbing 10pt
+%   - Halaman Judul: Label 11.5pt, Judul 12pt, Oleh/Nama 10pt, Footer 12pt
+%   - Pengesahan: Judul 12pt, Isi 10pt
+%   - Isi Buku (Bab, Subbab, Abstrak, Daftar, Teks): 10pt
 %============================================================
 
-% -- Judul Isi Dokumen ----------------------------------------
-\newcommand{\FontJudulBab}{\fontsize{12}{15}\selectfont}           % BAB n + judul bab
-\newcommand{\FontJudulSubbab}{\fontsize{10}{13}\selectfont}        % 1.1 (section)
-\newcommand{\FontJudulSubSubbab}{\fontsize{10}{13}\selectfont}     % 1.1.1 (subsection)
-\newcommand{\FontJudulSubSubSubbab}{\fontsize{10}{13}\selectfont}  % tanpa nomor (subsubsection)
-\newcommand{\FontJudulDaftar}{\fontsize{12}{15}\selectfont}        % DAFTAR ISI / GAMBAR / TABEL
-\newcommand{\FontJudulHalaman}{\fontsize{12}{15}\selectfont}       % ABSTRAK, KATA PENGANTAR, LAMPIRAN
-\newcommand{\FontKutipanPanjang}{\fontsize{9}{11}\selectfont}      % lingkungan kutipanpanjang
+% -- Judul Isi Dokumen (10pt sesuai PDF referensi) ------------
+\newcommand{\FontJudulBab}{\fontsize{10}{13}\selectfont}
+\newcommand{\FontJudulSubbab}{\fontsize{10}{13}\selectfont}
+\newcommand{\FontJudulSubSubbab}{\fontsize{10}{13}\selectfont}
+\newcommand{\FontJudulSubSubSubbab}{\fontsize{10}{13}\selectfont}
+\newcommand{\FontJudulDaftar}{\fontsize{10}{13}\selectfont}
+\newcommand{\FontJudulHalaman}{\fontsize{10}{13}\selectfont}
+\newcommand{\FontKutipanPanjang}{\fontsize{9}{11}\selectfont}
 
-% -- Caption & Sumber Gambar/Tabel (BIMA.PENS.KP Rev.02) ------
-% Judul gambar 10pt bold, judul tabel 10pt normal: diatur di
-% config/formatting.tex lewat \captionsetup. Sumber 8pt:
-\newcommand{\FontSumber}{\fontsize{8}{10}\selectfont}              % "Sumber: ..." di bawah gambar/tabel
+% -- Caption & Sumber Gambar/Tabel ----------------------------
+\newcommand{\FontSumber}{\fontsize{8}{10}\selectfont}
 
-% -- Header & Footer (pilih gaya di config/variables.tex) -----
-\newcommand{\FontHeaderFooterSimple}{\fontsize{10}{12}\selectfont} % Gaya 1: Simple
-\newcommand{\FontHeaderFooterPENS}{\fontsize{8}{10}\selectfont}    % Gaya 2: PENS
+% -- Nomor Halaman (Footer) -----------------------------------
+\newcommand{\FontHeaderFooterSimple}{\fontsize{11}{13}\selectfont}
+\newcommand{\FontHeaderFooterPENS}{\fontsize{11}{13}\selectfont}
 
 % -- Cover (formats/cover_buku.tex) ---------------------------
-\newcommand{\FontCoverLabel}{\fontsize{10}{13}\selectfont}         % "KERJA PRAKTIK"
-\newcommand{\FontCoverJudul}{\fontsize{10}{13}\selectfont}         % judul KP
-\newcommand{\FontCoverIsi}{\fontsize{10}{13}\selectfont}           % nama, NRP, pembimbing, prodi
+\newcommand{\FontCoverLabel}{\fontsize{14}{17}\selectfont}
+\newcommand{\FontCoverJudul}{\fontsize{12}{15}\selectfont}
+\newcommand{\FontCoverIsi}{\fontsize{10}{13}\selectfont}
+\newcommand{\FontCoverFooter}{\fontsize{12}{15}\selectfont}
 
 % -- Halaman Judul Dalam (formats/halaman_judul.tex) ----------
-\newcommand{\FontJudulDalamLabel}{\fontsize{10}{13}\selectfont}    % "LAPORAN KERJA PRAKTIK"
-\newcommand{\FontJudulDalamJudul}{\fontsize{10}{13}\selectfont}    % judul KP
-\newcommand{\FontJudulDalamIsi}{\fontsize{10}{13}\selectfont}      % periode, nama, NRP, prodi
+\newcommand{\FontJudulDalamLabel}{\fontsize{11.5}{14}\selectfont}
+\newcommand{\FontJudulDalamJudul}{\fontsize{12}{15}\selectfont}
+\newcommand{\FontJudulDalamIsi}{\fontsize{10}{13}\selectfont}
+\newcommand{\FontJudulDalamFooter}{\fontsize{12}{15}\selectfont}
 
 % -- Lembar Pengesahan Internal & Instansi --------------------
-\newcommand{\FontPengesahanJudul}{\fontsize{10}{13}\selectfont}    % blok judul "LEMBAR PENGESAHAN ..."
-\newcommand{\FontPengesahanIsi}{\fontsize{10}{13}\selectfont}      % penyusun, tanda tangan, NIP
+\newcommand{\FontPengesahanJudul}{\fontsize{12}{15}\selectfont}
+\newcommand{\FontPengesahanIsi}{\fontsize{10}{13}\selectfont}

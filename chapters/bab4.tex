@@ -1,89 +1,84 @@
 %============================================================
-% BAB 4: RANCANGAN DAN IMPLEMENTASI SISTEM
-%   4.1 Standar Perusahaan (jika ada)
-%       4.1.x sub-standar
-%   4.2 Proyek [Nama Proyek 1]
-%       4.2.1 Rancangan Sistem
-%   4.3 Proyek [Nama Proyek 2]
-%       4.3.1 Rancangan Sistem
-%   (hapus section yang tidak relevan jika hanya 1 proyek)
+% BAB 4: KESIMPULAN DAN SARAN
+% Disamakan dengan struktur PDF referensi Prodi Teknologi Game:
+%   4.1 Kesimpulan
+%   4.2 Saran (A. Mahasiswa, B. Perusahaan, C. Program Studi)
 %============================================================
-\chapter{RANCANGAN DAN IMPLEMENTASI SISTEM}
+\chapter{KESIMPULAN DAN SARAN}
 
-Bab ini menjelaskan proses perancangan dan implementasi sistem selama kerja
-praktik di \NamaPerusahaan\ dalam periode \PeriodeKP. Pembahasan mencakup
-standar perusahaan dalam pengembangan perangkat lunak serta implementasi
-proyek-proyek yang dikerjakan.
+\section{Kesimpulan}
 
-\section{Standar Perusahaan}
+Dari pelaksanaan Kerja Praktik di \NamaPerusahaan\ pada proyek
+\textit{Noestic Project}, penulis merangkum empat kesimpulan yang menjawab
+perumusan masalah laporan ini:
 
-Jelaskan standar pengembangan perangkat lunak yang diterapkan di \NamaPerusahaan\
-dan wajib diikuti selama pelaksanaan kerja praktik. Standar ini menjadi landasan
-dalam proses pengembangan semua proyek.
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=0pt]
+  \item \textbf{Penerjemahan Desain Menjadi Aset 3D 2.5D \textit{Pixel Art}:}
+        \textit{Concept art} dan \textit{level design} dari \textit{Game
+        Designer} berhasil diwujudkan menjadi aset 3D senjata serta
+        \textit{environment}. Model 3D dipakai untuk menggantikan pembuatan
+        \textit{2D sprite} manual. Keserasian gaya dijaga lewat palet warna
+        dan resolusi \textit{rendering}.
+  \item \textbf{Efisiensi Geometri dan Pengelolaan Material:} Teknik
+        \textit{low-poly modeling} dengan subdivisi rendah membuat geometri
+        ringan dan mudah diubah saat revisi. Di sisi material, \textit{Shader
+        Nodes} Blender serta pengelompokan permukaan (area tinggi, rendah,
+        dinding, dan lantai) mempermudah penataan tekstur sebelum
+        \textit{baking}.
+  \item \textbf{Alur Produksi Aset Senjata hingga \textit{Sprite Sheet}:}
+        Kombinasi Blender dan Aseprite membentuk alur produksi senjata yang
+        runut. Tahapnya meliputi \textit{modeling low-poly}, \textit{texturing},
+        animasi, \textit{rendering}, hingga penyusunan \textit{sprite sheet}.
+        Setiap tahap dikonfirmasi bersama \textit{Game Designer} agar revisi
+        tidak menumpuk.
+  \item \textbf{Alur Produksi \textit{Environment} dan Ketajaman Piksel:}
+        Pembangunan lingkungan berjalan dari \textit{greyboxing}, uji di dalam
+        gim, penambahan \textit{foliage}, bebatuan, dan tembok \textit{wallrun},
+        lalu berlanjut ke \textit{texture baking}. Teksturnya memakai resolusi
+        \textit{pixel art} konvensional dari \textit{2D Artist}. Penerapan
+        \textit{texture filtering} \textit{nearest} saat \textit{baking} dan
+        di \textit{engine} mampu menjaga ketajaman piksel tanpa efek kabur.
+\end{enumerate}
 
-% Sesuaikan sub-section dengan standar yang berlaku di perusahaan.
-\subsection{[Standar 1]}
+\section{Saran}
 
-Jelaskan standar version control atau branching model yang diterapkan.
+Berdasarkan pengalaman langsung selama Kerja Praktik, berikut beberapa saran
+yang dapat menjadi bahan pertimbangan ke depan:
 
-\subsubsection{[Sub-standar]}
+\vspace{4pt}
+\noindent\textbf{A. Saran bagi Mahasiswa}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=0pt]
+  \item Mahasiswa sebaiknya membekali diri dengan dasar pemodelan
+        \textit{low-poly} dan \textit{Shader Nodes} di Blender, serta terbiasa
+        mengolah \textit{sprite sheet} di Aseprite sebelum masuk ke studio.
+        Dengan bekal tersebut, adaptasi terhadap \textit{pipeline} produksi
+        dapat berjalan lebih cepat.
+  \item Mahasiswa perlu membiasakan penamaan aset yang tertib, topologi
+        \textit{mesh} dan UV yang bersih, serta komunikasi rutin bersama
+        \textit{Game Designer} maupun \textit{2D Artist} pada tiap titik
+        konfirmasi.
+\end{enumerate}
 
-Jelaskan detail branching model yang digunakan.
+\noindent\textbf{B. Saran bagi Perusahaan (\NamaPerusahaan)}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=0pt]
+  \item Pola konfirmasi bertahap antara \textit{Game Designer}, \textit{2D
+        Artist}, dan \textit{3D Artist} (sejak tahap \textit{mesh}, tekstur,
+        hingga tampilan di \textit{engine}) layak dipertahankan karena efektif
+        menekan revisi besar di ujung produksi.
+  \item Perusahaan dapat menyusun dokumentasi ringkas terkait target resolusi
+        \textit{pixel art}, aturan \textit{texture baking}, dan setelan
+        \textit{texture filtering} \textit{nearest}. Catatan tersebut akan
+        memudahkan peserta magang maupun anggota baru memahami standar visual
+        studio.
+\end{enumerate}
 
-\subsubsection{[Sub-standar]}
-
-Jelaskan standar pesan commit yang diterapkan.
-
-\subsection{[Standar 2]}
-
-Jelaskan standar penamaan atau konvensi database yang diterapkan.
-
-\subsection{[Standar 3]}
-
-Jelaskan standar struktur direktori atau arsitektur proyek yang digunakan.
-
-\section{Proyek [Nama Proyek 1]}
-
-Jelaskan latar belakang, tujuan, dan deskripsi aplikasi dari proyek pertama
-yang dikerjakan selama kerja praktik.
-
-\subsection{Rancangan Sistem}
-
-Jelaskan perancangan sistem dari proyek pertama, meliputi arsitektur sistem,
-desain basis data, alur data, dan komponen teknis lainnya. Sertakan diagram
-yang relevan.
-
-% Contoh penyisipan gambar arsitektur:
-% \begin{figure}[H]
-%   \centering
-%   \includegraphics[width=0.9\textwidth]{assets/gambar/arsitektur_proyek1.png}
-%   \caption{Desain Arsitektur Sistem [Nama Proyek 1]}
-%   \label{fig:arsitektur_proyek1}
-% \end{figure}
-
-\subsubsection{[Sub-rancangan]}
-
-Jelaskan detail sub-komponen rancangan pertama.
-
-\subsubsection{[Sub-rancangan]}
-
-Jelaskan detail sub-komponen rancangan kedua.
-
-% Hapus section berikut jika hanya mengerjakan 1 proyek.
-\section{Proyek [Nama Proyek 2]}
-
-Jelaskan latar belakang, tujuan, dan deskripsi aplikasi dari proyek kedua
-yang dikerjakan selama kerja praktik.
-
-\subsection{Rancangan Sistem}
-
-Jelaskan perancangan sistem dari proyek kedua, meliputi arsitektur sistem,
-desain basis data, alur data, dan komponen teknis lainnya.
-
-% Contoh penyisipan gambar arsitektur:
-% \begin{figure}[H]
-%   \centering
-%   \includegraphics[width=0.9\textwidth]{assets/gambar/arsitektur_proyek2.png}
-%   \caption{Desain Arsitektur Sistem [Nama Proyek 2]}
-%   \label{fig:arsitektur_proyek2}
-% \end{figure}
+\noindent\textbf{C. Saran bagi Program Studi \NamaProdi\ PENS}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=0pt]
+  \item Program studi dapat terus memperkaya materi praktik seputar
+        \textit{pipeline} gim hibrida 2.5D dan \textit{pixel art}. Materi
+        seperti konversi aset 3D ke \textit{sprite sheet} serta \textit{texture
+        baking} relevan bagi kebutuhan studio gim saat ini.
+  \item Program studi juga diharapkan memperluas kerja sama dengan studio gim.
+        Kolaborasi itu memberi mahasiswa pengalaman kerja lintas divisi sejak
+        masa kuliah.
+\end{enumerate}
